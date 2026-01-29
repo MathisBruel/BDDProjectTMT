@@ -39,3 +39,15 @@ class Database:
                     print(f"Erreur SQL lors du setup : {e}")
         else:
             print(f"Fichier SQL introuvable : {script_path}")
+        script_path_datas = os.path.join("migration", "init_datas.sql")
+        if os.path.exists(script_path_datas):
+            with open(script_path_datas, "r", encoding="utf-8") as f:
+                sql_script = f.read()
+                try:
+                    cursor.executescript(sql_script)
+                    conn.commit()
+                    print("Données initialisées.")
+                except sqlite3.Error as e:
+                    print(f"Erreur SQL lors du setup des données : {e}")
+        else:
+            print(f"Fichier SQL introuvable : {script_path_datas}")

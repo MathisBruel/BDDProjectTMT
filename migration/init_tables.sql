@@ -1,15 +1,16 @@
+CREATE TABLE IF NOT EXISTS espace_type (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(30) NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS espace (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(50) NOT NULL,
     description VARCHAR(255),
     capacity INTEGER NOT NULL,
     location VARCHAR(100),
-    available BOOLEAN DEFAULT TRUE
-);
-
-CREATE TABLE IF NOT EXISTS espace_type (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR(30) NOT NULL
+    available BOOLEAN DEFAULT TRUE,
+    espace_type_id INTEGER REFERENCES espace_type(id)
 );
 
 CREATE TABLE IF NOT EXISTS client (
@@ -21,12 +22,9 @@ CREATE TABLE IF NOT EXISTS client (
     address VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS reservation (
+CREATE TABLE IF NOT EXISTS payment_type (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    timestamp_start DATETIME NOT NULL,
-    timestamp_end DATETIME NOT NULL,
-    status_payment BOOLEAN DEFAULT FALSE,
-    size_group INTEGER NOT NULL
+    type VARCHAR(30) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS reservation_status (
@@ -34,12 +32,13 @@ CREATE TABLE IF NOT EXISTS reservation_status (
     status VARCHAR(20) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS payment_type (
+CREATE TABLE IF NOT EXISTS reservation (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    type VARCHAR(30) NOT NULL
+    timestamp_start DATETIME NOT NULL,
+    timestamp_end DATETIME NOT NULL,
+    status_payment BOOLEAN DEFAULT FALSE,
+    size_group INTEGER NOT NULL,
+    client_id INTEGER REFERENCES client(id),
+    espace_id INTEGER REFERENCES espace(id),
+    payment_type_id INTEGER REFERENCES payment_type(id)
 );
-
-ALTER TABLE reservation ADD COLUMN client_id INTEGER REFERENCES client(id);
-ALTER TABLE reservation ADD COLUMN espace_id INTEGER REFERENCES espace(id);
-ALTER TABLE reservation ADD COLUMN payment_type_id INTEGER REFERENCES payment_type(id);
-ALTER TABLE espace ADD COLUMN espace_type_id INTEGER REFERENCES espace_type(id);
