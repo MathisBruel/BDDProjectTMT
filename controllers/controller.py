@@ -1,4 +1,3 @@
 class Controller:
-    def __init__(self, model, view):
-        self.model = model
-        self.view = view
+    def __init__(self, db_connection):
+        self.db_connection = db_connection

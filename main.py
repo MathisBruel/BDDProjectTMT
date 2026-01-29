@@ -1,11 +1,13 @@
-from models.model import Model
 from views.view import View
 from controllers.controller import Controller
+from database import Database
 
 def main():
-    model = Model()
+    db = Database()
+    db.setup()  # Initialiser la base de données si nécessaire
+
     view = View()
-    controller = Controller(model, view)
+    controller = Controller(db.get_connection())
     view.set_controller(controller)
     view.mainloop()
 

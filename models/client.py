@@ -1,5 +1,5 @@
 class Client:
-    def __init__(self, client_id: int, name: str, surname: str, email: str, phone: int, address: str):
+    def __init__(self, client_id: int, name: str, surname: str, email: str, phone: str, address: str):
         self.client_id = client_id    
         self.name = name
         self.surname = surname
