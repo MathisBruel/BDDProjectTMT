@@ -1,0 +1,38 @@
+Espace :
+- id            [PK]    [INT]        [Auto-incrémente]
+- espacetype.id        [FK]    [INT]        
+- nom                [String]    
+- description            [String]
+- capacite            [INT]        [Ne dois pas être négatif]
+- location            [String]    [Not null]
+- utilisable            [Bolean]    [TRUE (dispo), FALSE (pas dispo)]
+
+EspaceType :
+- id            [PK]    [INT]        [Auto-incrémente]            
+- nom                [String]    [Salles de réunion, Bureaux temporaires, espaces événementiels]    
+
+Client :
+- id            [PK]    [INT]        [Auto-incrémente]
+- name                [String]
+- surname            [String]            
+- email                [String]    [Unique]
+- phone                [INT]
+- address            [String]
+
+Réservation :
+- id            [PK]    [INT]        [Auto-incrémente]
+- espace.id        [FK]    [INT]
+- client.id        [FK]    [INT]
+- payementType.id    [FK]    [INT]
+- taille_groupe            [INT]        [Ne dois pas être négatif]
+- timestamp_debut        [INT]        [Pas négatif et doit être plus petit que timestamp_fin]
+- timestamp_fin            [INT]        [Pas négatif et doit être plus grand que timestamp_debut]
+- status_payement        [Bolean]    [TRUE (payé), FALSE (non payé)]
+
+RéservationStatus :
+- id            [PK]    [INT]        [Auto-incrémente]
+- status            [String]    [Réservé, En cours, Fini]
+
+PayementType :
+- id            [PK]    [INT]        [Auto-incrémente]
+- nom                [String]    [Liquide, Carte, Virement, Chèque]

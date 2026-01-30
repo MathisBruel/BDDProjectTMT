@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS reservation (
     timestamp_end DATETIME NOT NULL,
     status_payment BOOLEAN DEFAULT FALSE,
     size_group INTEGER NOT NULL,
-    client_id INTEGER REFERENCES client(id),
-    espace_id INTEGER REFERENCES espace(id),
+    client_id INTEGER REFERENCES client(id) ON DELETE CASCADE,
+    espace_id INTEGER REFERENCES espace(id) ON DELETE CASCADE,
     payment_type_id INTEGER REFERENCES payment_type(id)
 );

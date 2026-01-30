@@ -11,6 +11,7 @@ class Database:
         """Retourne une connexion active à la base de données (Singleton)"""
         if self.connection is None:
             self.connection = sqlite3.connect(DB_NAME)
+            self.connection.execute("PRAGMA foreign_keys = ON")
             # Permet d'accéder aux colonnes par leur nom (ex: row['nom'])
             self.connection.row_factory = sqlite3.Row 
         return self.connection
