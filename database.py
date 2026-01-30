@@ -51,3 +51,15 @@ class Database:
                     print(f"Erreur SQL lors du setup des données : {e}")
         else:
             print(f"Fichier SQL introuvable : {script_path_datas}")
+
+        # Lecture du fichier SQL functions (Vues)
+        script_path_functions = os.path.join("migration", "functions.sql")
+        if os.path.exists(script_path_functions):
+            with open(script_path_functions, "r", encoding="utf-8") as f:
+                sql_script = f.read()
+                try:
+                    cursor.executescript(sql_script)
+                    conn.commit()
+                    print("Fonctions/Vues initialisées.")
+                except sqlite3.Error as e:
+                    print(f"Erreur SQL lors du setup des fonctions : {e}")

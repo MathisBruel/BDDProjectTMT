@@ -6,9 +6,8 @@ INSERT OR IGNORE INTO espace_type (name) VALUES
 
 -- Données pour les status de réservation (classique)
 INSERT OR IGNORE INTO reservation_status (status) VALUES 
-('En attente'),
-('Confirmée'),
-('Annulée'),
+('Réservée'),
+('Utilisation en cours'),
 ('Terminée');
 
 -- Données pour les types de paiement

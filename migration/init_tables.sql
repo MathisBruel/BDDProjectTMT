@@ -42,3 +42,5 @@ CREATE TABLE IF NOT EXISTS reservation (
     espace_id INTEGER REFERENCES espace(id),
     payment_type_id INTEGER REFERENCES payment_type(id)
 );
+
+ALTER TABLE client ADD COLUMN IF NOT EXISTS created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
