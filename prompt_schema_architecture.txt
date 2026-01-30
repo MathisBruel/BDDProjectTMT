@@ -1,0 +1,72 @@
+Crée un schéma architectural professionnel et moderne représentant une application Python avec architecture MVC + DAO (Data Access Object).
+
+ARCHITECTURE À REPRÉSENTER :
+
+1. COUCHE PRÉSENTATION (VIEW) - En haut du schéma
+   - View (classe principale Tkinter)
+     - Contient : HomeView, EspaceView, ClientView
+   - HomeView : Interface d'accueil avec statistiques et graphiques
+   - EspaceView : Gestion des espaces/salles
+   - ClientView : Gestion des clients
+   - Flèche bidirectionnelle vers Controller
+
+2. COUCHE CONTRÔLEUR (CONTROLLER) - Au centre
+   - Controller
+     - Méthodes principales : load_home_stats(), load_espaces(), load_clients(), create_espace(), update_espace(), delete_espace(), create_client(), update_client(), delete_client()
+   - Flèche vers View (bidirectionnelle)
+   - Flèches vers les DAO (unidirectionnelles)
+
+3. COUCHE ACCÈS AUX DONNÉES (DAO) - En dessous du Controller
+   - StatsDAO : Statistiques et analyses (taux de remplissage, revenus, durées moyennes)
+   - EspaceDAO : CRUD pour les espaces/salles
+   - ClientDAO : CRUD pour les clients
+   - ReservationDAO : Gestion des réservations
+   - Flèches vers Database (unidirectionnelles)
+
+4. COUCHE MODÈLES (MODELS) - À côté des DAO
+   - Client : Modèle de données client
+   - Espace : Modèle de données espace/salle
+   - Reservation : Modèle de données réservation
+   - EspaceType, PaymentType, ReservationStatus : Modèles de données énumérés
+   - Flèches depuis les DAO vers les Models
+
+5. COUCHE BASE DE DONNÉES (DATABASE) - En bas
+   - Database (Singleton)
+     - Gère la connexion SQLite
+     - Méthode : get_connection(), setup()
+   - data.db (fichier SQLite)
+   - Flèches depuis les DAO vers Database
+
+6. POINT D'ENTRÉE (MAIN) - En haut à gauche
+   - main.py
+     - Crée Database, View, Controller
+     - Établit les liaisons bidirectionnelles
+   - Flèches vers Database, View, Controller
+
+STYLE VISUEL :
+- Utilise des boîtes rectangulaires arrondies pour chaque composant
+- Code couleur par couche :
+  * View : Bleu clair (#E3F2FD)
+  * Controller : Vert clair (#E8F5E9)
+  * DAO : Orange clair (#FFF3E0)
+  * Models : Violet clair (#F3E5F5)
+  * Database : Gris clair (#F5F5F5)
+  * Main : Jaune clair (#FFFDE7)
+- Flèches avec labels pour indiquer les relations :
+  * Flèches pleines pour les dépendances
+  * Flèches pointillées pour les références optionnelles
+  * Labels sur les flèches : "utilise", "appelle", "retourne", "gère"
+- Organisation hiérarchique verticale : Main → View → Controller → DAO → Database
+- Les Models sont positionnés à droite des DAO correspondants
+- Ajoute un titre en haut : "Architecture MVC + DAO - Application de Gestion de Réservations"
+- Utilise une police moderne et lisible
+- Espacement clair entre les composants
+
+DÉTAILS TECHNIQUES À INCLURE :
+- Indiquer que Database utilise le pattern Singleton
+- Montrer que View et Controller ont une relation bidirectionnelle
+- Préciser que chaque DAO utilise une connexion Database
+- Indiquer que les DAO retournent des objets Models
+- Montrer que main.py orchestre toute l'initialisation
+
+Le schéma doit être clair, professionnel, et facilement compréhensible pour une présentation technique.

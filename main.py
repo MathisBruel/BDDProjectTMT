@@ -8,7 +8,14 @@ def main():
 
     view = View()
     controller = Controller(db.get_connection())
+    
+    # Liaison bidirectionnelle
     view.set_controller(controller)
+    controller.set_view(view)
+    
+    # Charger les données initiales si la vue est prête
+    view.refresh_current_view()
+    
     view.mainloop()
 
 if __name__ == "__main__":

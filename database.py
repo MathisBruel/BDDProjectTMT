@@ -39,18 +39,26 @@ class Database:
                     print(f"Erreur SQL lors du setup : {e}")
         else:
             print(f"Fichier SQL introuvable : {script_path}")
-        script_path_datas = os.path.join("migration", "init_datas.sql")
-        if os.path.exists(script_path_datas):
-            with open(script_path_datas, "r", encoding="utf-8") as f:
-                sql_script = f.read()
-                try:
-                    cursor.executescript(sql_script)
-                    conn.commit()
-                    print("Données initialisées.")
-                except sqlite3.Error as e:
-                    print(f"Erreur SQL lors du setup des données : {e}")
+        
+        # Vérification si les données existent déjà pour éviter les doublons
+        cursor.execute("SELECT count(*) FROM espace")
+        count_espace = cursor.fetchone()[0]
+        
+        if count_espace == 0:
+            script_path_datas = os.path.join("migration", "init_datas.sql")
+            if os.path.exists(script_path_datas):
+                with open(script_path_datas, "r", encoding="utf-8") as f:
+                    sql_script = f.read()
+                    try:
+                        cursor.executescript(sql_script)
+                        conn.commit()
+                        print("Données initialisées.")
+                    except sqlite3.Error as e:
+                        print(f"Erreur SQL lors du setup des données : {e}")
+            else:
+                print(f"Fichier SQL introuvable : {script_path_datas}")
         else:
-            print(f"Fichier SQL introuvable : {script_path_datas}")
+            print(f"Données déjà présentes ({count_espace} espaces). Setup 'init_datas.sql' ignoré.")
 
         # Lecture du fichier SQL functions (Vues)
         script_path_functions = os.path.join("migration", "functions.sql")
